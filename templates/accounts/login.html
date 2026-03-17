@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Login — CareerLaunch{% endblock %}
+{% block content %}
+<div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:2rem">
+    <div style="width:100%;max-width:440px">
+        <div style="text-align:center;margin-bottom:2rem">
+            <div style="font-size:3rem;margin-bottom:1rem">🚀</div>
+            <h1 style="font-family:'Syne',sans-serif;font-size:1.8rem">Welcome back</h1>
+            <p style="color:var(--text2);margin-top:0.4rem">Sign in to your CareerLaunch account</p>
+        </div>
+        <div class="card">
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}<p style="color:var(--accent2);font-size:0.8rem;margin-top:0.3rem">{{ field.errors.0 }}</p>{% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.75rem;font-size:1rem;margin-top:0.5rem">Sign In</button>
+            </form>
+            <p style="text-align:center;margin-top:1.5rem;color:var(--text2);font-size:0.9rem">
+                Don't have an account? <a href="{% url 'register' %}" style="color:var(--accent)">Sign up free</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

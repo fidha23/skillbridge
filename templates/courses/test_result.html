@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Test Result — CareerLaunch{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;max-width:800px">
+    <div class="card" style="text-align:center;margin-bottom:2rem;background:linear-gradient(135deg,var(--bg2),var(--bg3))">
+        <div style="font-size:4rem;margin-bottom:1rem">{% if attempt.percentage >= 80 %}🎉{% elif attempt.percentage >= 50 %}👍{% else %}📚{% endif %}</div>
+        <h1 style="font-family:'Syne',sans-serif;font-size:2rem">{{ attempt.score }} / {{ attempt.total }}</h1>
+        <p style="font-size:1.25rem;margin-top:0.5rem;color:{% if attempt.percentage >= 80 %}var(--accent3){% elif attempt.percentage >= 50 %}orange{% else %}var(--accent2){% endif %}">{{ attempt.percentage }}%</p>
+        <p style="color:var(--text2);margin-top:0.5rem">{{ attempt.test.title }}</p>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center">
+            <a href="{% url 'take_test' attempt.test.pk %}" class="btn btn-primary">Retake Test</a>
+            <a href="{% url 'courses_home' %}" class="btn btn-outline">More Tests</a>
+        </div>
+    </div>
+    <h2 style="font-family:'Syne',sans-serif;margin-bottom:1.5rem">Review Answers</h2>
+    {% for r in results %}
+    <div class="card" style="margin-bottom:1rem;border-left:3px solid {% if r.is_correct %}var(--accent3){% else %}var(--accent2){% endif %}">
+        <div style="font-weight:600;margin-bottom:0.75rem">Q{{ forloop.counter }}. {{ r.question.question_text }}</div>
+        <div style="font-size:0.9rem;margin-bottom:0.5rem">
+            Your answer: <strong style="color:{% if r.is_correct %}var(--accent3){% else %}var(--accent2){% endif %}">
+            {% if r.user_answer == 'A' %}{{ r.question.option_a }}
+            {% elif r.user_answer == 'B' %}{{ r.question.option_b }}
+            {% elif r.user_answer == 'C' %}{{ r.question.option_c }}
+            {% elif r.user_answer == 'D' %}{{ r.question.option_d }}
+            {% else %}Not answered{% endif %}
+            </strong>
+        </div>
+        {% if not r.is_correct %}
+        <div style="font-size:0.9rem;color:var(--accent3)">
+            Correct: <strong>
+            {% if r.question.correct_answer == 'A' %}{{ r.question.option_a }}
+            {% elif r.question.correct_answer == 'B' %}{{ r.question.option_b }}
+            {% elif r.question.correct_answer == 'C' %}{{ r.question.option_c }}
+            {% else %}{{ r.question.option_d }}{% endif %}
+            </strong>
+        </div>
+        {% endif %}
+        {% if r.question.explanation %}<div style="margin-top:0.75rem;padding:0.75rem;background:var(--bg3);border-radius:8px;font-size:0.85rem;color:var(--text2);line-height:1.6"><i class="fas fa-lightbulb" style="color:orange"></i> {{ r.question.explanation }}</div>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

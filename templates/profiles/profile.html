@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — CareerLaunch{% endblock %}
+{% block extra_css %}
+<style>
+.profile-header{background:linear-gradient(135deg,var(--bg2),var(--bg3));border-bottom:1px solid var(--border);padding:2.5rem 0}
+.avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:#fff;flex-shrink:0}
+.section-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}
+.item-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:0.75rem;display:flex;justify-content:space-between;align-items:flex-start}
+.skill-pill{display:inline-flex;align-items:center;gap:0.4rem;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:0.3rem 0.8rem;font-size:0.85rem;margin:0.25rem}
+</style>
+{% endblock %}
+{% block content %}
+<div class="profile-header">
+    <div class="container">
+        <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+            <div class="avatar">
+                {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" style="width:90px;height:90px;border-radius:50%;object-fit:cover">
+                {% else %}{{ user.first_name.0|default:user.username.0|upper }}{% endif %}
+            </div>
+            <div style="flex:1">
+                <h1 style="font-family:'Syne',sans-serif;font-size:1.6rem">{{ user.get_full_name|default:user.username }}</h1>
+                <p style="color:var(--text2);margin-top:0.3rem">{{ profile.bio|default:"No bio yet." }}</p>
+                <div style="display:flex;gap:1.5rem;margin-top:0.75rem;flex-wrap:wrap">
+                    {% if profile.location %}<span style="color:var(--text2);font-size:0.9rem"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> {{ profile.location }}</span>{% endif %}
+                    {% if profile.phone %}<span style="color:var(--text2);font-size:0.9rem"><i class="fas fa-phone" style="color:var(--accent3)"></i> {{ profile.phone }}</span>{% endif %}
+                    <span style="color:var(--text2);font-size:0.9rem"><i class="fas fa-envelope" style="color:var(--accent2)"></i> {{ user.email }}</span>
+                </div>
+                <div style="display:flex;gap:0.75rem;margin-top:0.75rem">
+                    {% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank" style="color:var(--accent)"><i class="fab fa-linkedin"></i></a>{% endif %}
+                    {% if profile.github %}<a href="{{ profile.github }}" target="_blank" style="color:var(--text2)"><i class="fab fa-github"></i></a>{% endif %}
+                    {% if profile.website %}<a href="{{ profile.website }}" target="_blank" style="color:var(--accent3)"><i class="fas fa-globe"></i></a>{% endif %}
+                </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                <a href="{% url 'edit_profile' %}" class="btn btn-primary"><i class="fas fa-edit"></i> Edit Profile</a>
+                <a href="{% url 'upload_resume' %}" class="btn btn-outline"><i class="fas fa-file-upload"></i> {% if resume %}Update{% else %}Upload{% endif %} Resume</a>
+                {% if resume %}<a href="{{ resume.file.url }}" target="_blank" class="btn btn-success"><i class="fas fa-download"></i> Resume</a>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="padding-top:2rem">
+    <div class="grid-2">
+        <div>
+            <!-- Skills -->
+            <div class="card" style="margin-bottom:1.5rem">
+                <div class="section-title">
+                    <span><i class="fas fa-star" style="color:var(--accent)"></i> Skills</span>
+                    <a href="{% url 'add_skill' %}" class="btn btn-outline" style="font-size:0.8rem;padding:0.3rem 0.8rem"><i class="fas fa-plus"></i> Add</a>
+                </div>
+                <div>{% for skill in skills %}
+                <span class="skill-pill">
+                    {{ skill.name }}
+                    <span style="color:var(--text3);font-size:0.75rem">{{ skill.level }}</span>
+                    <a href="{% url 'delete_skill' skill.pk %}" style="color:var(--accent2);margin-left:0.25rem;font-size:0.75rem"><i class="fas fa-times"></i></a>
+                </span>
+                {% empty %}<p style="color:var(--text2);font-size:0.9rem">No skills added yet.</p>{% endfor %}
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="card" style="margin-bottom:1.5rem">
+                <div class="section-title">
+                    <span><i class="fas fa-graduation-cap" style="color:var(--accent3)"></i> Education</span>
+                    <a href="{% url 'add_education' %}" class="btn btn-outline" style="font-size:0.8rem;padding:0.3rem 0.8rem"><i class="fas fa-plus"></i> Add</a>
+                </div>
+                {% for edu in education %}
+                <div class="item-card">
+                    <div>
+                        <div style="font-weight:600">{{ edu.degree }}</div>
+                        <div style="color:var(--accent3);font-size:0.9rem">{{ edu.institution }}</div>
+                        <div style="color:var(--text2);font-size:0.85rem">{{ edu.field_of_study }} · {{ edu.start_year }}–{{ edu.end_year|default:"Present" }}{% if edu.grade %} · {{ edu.grade }}{% endif %}</div>
+                    </div>
+                    <a href="{% url 'delete_education' edu.pk %}" class="btn btn-danger" style="font-size:0.75rem;padding:0.3rem 0.6rem"><i class="fas fa-trash"></i></a>
+                </div>
+                {% empty %}<p style="color:var(--text2);font-size:0.9rem">No education added yet.</p>{% endfor %}
+            </div>
+
+            <!-- Certificates -->
+            <div class="card" style="margin-bottom:1.5rem">
+                <div class="section-title">
+                    <span><i class="fas fa-certificate" style="color:orange"></i> Certificates</span>
+                    <a href="{% url 'add_certificate' %}" class="btn btn-outline" style="font-size:0.8rem;padding:0.3rem 0.8rem"><i class="fas fa-plus"></i> Add</a>
+                </div>
+                {% for cert in certificates %}
+                <div class="item-card">
+                    <div>
+                        <div style="font-weight:600">{{ cert.name }}</div>
+                        <div style="color:var(--text2);font-size:0.9rem">{{ cert.issuer }} · {{ cert.issue_date|date:"M Y" }}</div>
+                        {% if cert.credential_url %}<a href="{{ cert.credential_url }}" target="_blank" style="color:var(--accent);font-size:0.8rem">View Credential</a>{% endif %}
+                    </div>
+                    <a href="{% url 'delete_certificate' cert.pk %}" class="btn btn-danger" style="font-size:0.75rem;padding:0.3rem 0.6rem"><i class="fas fa-trash"></i></a>
+                </div>
+                {% empty %}<p style="color:var(--text2);font-size:0.9rem">No certificates added yet.</p>{% endfor %}
+            </div>
+        </div>
+
+        <div>
+            <!-- Experience -->
+            <div class="card" style="margin-bottom:1.5rem">
+                <div class="section-title">
+                    <span><i class="fas fa-briefcase" style="color:var(--accent)"></i> Experience</span>
+                    <a href="{% url 'add_experience' %}" class="btn btn-outline" style="font-size:0.8rem;padding:0.3rem 0.8rem"><i class="fas fa-plus"></i> Add</a>
+                </div>
+                {% for exp in experiences %}
+                <div class="item-card">
+                    <div>
+                        <div style="font-weight:600">{{ exp.position }}</div>
+                        <div style="color:var(--accent);font-size:0.9rem">{{ exp.company }}{% if exp.location %} · {{ exp.location }}{% endif %}</div>
+                        <div style="color:var(--text2);font-size:0.85rem">{{ exp.start_date|date:"M Y" }} – {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}</div>
+                        {% if exp.description %}<p style="color:var(--text2);font-size:0.85rem;margin-top:0.5rem;line-height:1.6">{{ exp.description|truncatechars:120 }}</p>{% endif %}
+                    </div>
+                    <a href="{% url 'delete_experience' exp.pk %}" class="btn btn-danger" style="font-size:0.75rem;padding:0.3rem 0.6rem"><i class="fas fa-trash"></i></a>
+                </div>
+                {% empty %}<p style="color:var(--text2);font-size:0.9rem">No experience added yet.</p>{% endfor %}
+            </div>
+
+            <!-- Achievements -->
+            <div class="card" style="margin-bottom:1.5rem">
+                <div class="section-title">
+                    <span><i class="fas fa-trophy" style="color:var(--accent2)"></i> Achievements</span>
+                    <a href="{% url 'add_achievement' %}" class="btn btn-outline" style="font-size:0.8rem;padding:0.3rem 0.8rem"><i class="fas fa-plus"></i> Add</a>
+                </div>
+                {% for ach in achievements %}
+                <div class="item-card">
+                    <div>
+                        <div style="font-weight:600">{{ ach.title }}</div>
+                        <div style="color:var(--text2);font-size:0.85rem;margin-top:0.3rem">{{ ach.description|truncatechars:100 }}</div>
+                        <div style="color:var(--text3);font-size:0.8rem;margin-top:0.25rem">{{ ach.date|date:"M d, Y" }}</div>
+                    </div>
+                    <a href="{% url 'delete_achievement' ach.pk %}" class="btn btn-danger" style="font-size:0.75rem;padding:0.3rem 0.6rem"><i class="fas fa-trash"></i></a>
+                </div>
+                {% empty %}<p style="color:var(--text2);font-size:0.9rem">No achievements added yet.</p>{% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

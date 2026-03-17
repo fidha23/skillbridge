@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Request Mentor{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;max-width:600px">
+    <a href="{% url 'mentor_connect' %}" style="color:var(--text2);font-size:0.9rem"><i class="fas fa-arrow-left"></i> Back</a>
+    <div class="card" style="margin-top:1.5rem">
+        <div style="text-align:center;margin-bottom:1.5rem">
+            <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;color:#fff;margin:0 auto 0.75rem">{{ mentor.user.first_name.0|upper }}</div>
+            <h2 style="font-family:'Syne',sans-serif">{{ mentor.user.get_full_name }}</h2>
+            <p style="color:var(--accent);font-size:0.9rem">{{ mentor.role }} at {{ mentor.company }}</p>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Your Message</label>
+                <textarea name="message" placeholder="Hi! I'm a final year student at... I need help with... I'd love a 30-minute call to discuss..." style="min-height:150px;width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:0.75rem;color:var(--text);font-family:'DM Sans',sans-serif"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.75rem"><i class="fas fa-paper-plane"></i> Send Request</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

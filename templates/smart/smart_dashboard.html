@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}Smart Dashboard — SkillBridge{% endblock %}
+{% block extra_css %}
+<style>
+.score-ring{width:120px;height:120px;position:relative;margin:0 auto}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.3s;text-align:center}
+.feature-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 16px 48px rgba(108,99,255,0.15)}
+.feature-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem}
+.tip-item{display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;color:var(--text2)}
+</style>
+{% endblock %}
+{% block content %}
+<div style="background:linear-gradient(135deg,var(--bg2),var(--bg3));border-bottom:1px solid var(--border);padding:2.5rem 0">
+    <div class="container">
+        <h1 style="font-family:'Syne',sans-serif;font-size:2rem">🧠 Smart Career Center</h1>
+        <p style="color:var(--text2);margin-top:0.4rem">AI-powered tools to take you from where you are to where you want to be</p>
+    </div>
+</div>
+<div class="container" style="padding-top:2rem">
+    <div class="grid-2" style="margin-bottom:2rem">
+        <div class="card">
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:1.5rem">Profile Readiness</h3>
+            <div class="score-ring">
+                <svg viewBox="0 0 120 120" width="120" height="120">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="10"/>
+                    <circle cx="60" cy="60" r="50" fill="none"
+                        stroke="{% if profile_score >= 70 %}var(--accent3){% elif profile_score >= 40 %}orange{% else %}var(--accent2){% endif %}"
+                        stroke-width="10"
+                        stroke-dasharray="calc({{ profile_score }} * 3.14) 314"
+                        stroke-linecap="round"
+                        transform="rotate(-90 60 60)"
+                        style="transition:all 1s ease"/>
+                </svg>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+                    <div style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700">{{ profile_score }}%</div>
+                </div>
+            </div>
+            <div style="margin-top:1.5rem">
+                {% for tip in profile_tips %}
+                <div class="tip-item"><i class="fas fa-arrow-right" style="color:var(--accent);font-size:0.75rem"></i> {{ tip }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card">
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem">Your Stats</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+                <div style="background:var(--bg3);border-radius:12px;padding:1rem;text-align:center">
+                    <div style="font-family:'Syne',sans-serif;font-size:1.8rem;color:var(--accent)">{{ applications.count }}</div>
+                    <div style="color:var(--text2);font-size:0.85rem">Applications</div>
+                </div>
+                <div style="background:var(--bg3);border-radius:12px;padding:1rem;text-align:center">
+                    <div style="font-family:'Syne',sans-serif;font-size:1.8rem;color:var(--accent3)">{{ skills_count }}</div>
+                    <div style="color:var(--text2);font-size:0.85rem">Skills Added</div>
+                </div>
+                <div style="background:var(--bg3);border-radius:12px;padding:1rem;text-align:center">
+                    <div style="font-family:'Syne',sans-serif;font-size:1.8rem;color:var(--accent2)">{{ roadmaps.count }}</div>
+                    <div style="color:var(--text2);font-size:0.85rem">Roadmaps</div>
+                </div>
+                <div style="background:var(--bg3);border-radius:12px;padding:1rem;text-align:center">
+                    <div style="font-family:'Syne',sans-serif;font-size:1.8rem;color:orange">{{ interview_attempts|length }}</div>
+                    <div style="color:var(--text2);font-size:0.85rem">Mock Interviews</div>
+                </div>
+            </div>
+            {% if resume_analysis %}
+            <div style="margin-top:1rem;padding:1rem;background:var(--bg3);border-radius:12px">
+                <div style="font-size:0.85rem;color:var(--text2)">Last Resume Score</div>
+                <div style="font-family:'Syne',sans-serif;font-size:1.4rem;color:{% if resume_analysis.score >= 70 %}var(--accent3){% elif resume_analysis.score >= 40 %}orange{% else %}var(--accent2){% endif %}">{{ resume_analysis.score }}/100</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <h2 style="font-family:'Syne',sans-serif;font-size:1.4rem;margin-bottom:1.5rem">Smart Tools</h2>
+    <div class="grid-3" style="margin-bottom:2rem">
+        <a href="{% url 'resume_roaster' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(255,101,132,0.15);color:var(--accent2)"><i class="fas fa-fire"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Resume Roaster</h3>
+            <p style="color:var(--text2);font-size:0.9rem">Get brutally honest feedback on your resume before employers see it</p>
+        </a>
+        <a href="{% url 'roadmap_generator' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(108,99,255,0.15);color:var(--accent)"><i class="fas fa-map"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">90-Day Roadmap</h3>
+            <p style="color:var(--text2);font-size:0.9rem">Get a personalized week-by-week plan to land your dream job</p>
+        </a>
+        <a href="{% url 'interview_warroom' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(67,233,123,0.15);color:var(--accent3)"><i class="fas fa-crosshairs"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Interview War Room</h3>
+            <p style="color:var(--text2);font-size:0.9rem">Practice real interview questions from actual company interviews</p>
+        </a>
+        <a href="{% url 'salary_meter' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(255,165,0,0.15);color:orange"><i class="fas fa-chart-line"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Salary Truth Meter</h3>
+            <p style="color:var(--text2);font-size:0.9rem">Know the real salary range for your role and what skills get you more</p>
+        </a>
+        <a href="{% url 'fake_job_detector' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(255,71,87,0.15);color:#ff4757"><i class="fas fa-shield-alt"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Fake Job Detector</h3>
+            <p style="color:var(--text2);font-size:0.9rem">Every job verified with a trust score. Never get scammed again</p>
+        </a>
+        <a href="{% url 'mentor_connect' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(108,99,255,0.15);color:var(--accent)"><i class="fas fa-user-friends"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Mentor Connect</h3>
+            <p style="color:var(--text2);font-size:0.9rem">Connect with seniors from your own college who made it</p>
+        </a>
+        <a href="{% url 'placement_leaderboard' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(67,233,123,0.15);color:var(--accent3)"><i class="fas fa-trophy"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Placement Leaderboard</h3>
+            <p style="color:var(--text2);font-size:0.9rem">See real placement data from Kerala colleges</p>
+        </a>
+        <a href="{% url 'job_list' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(255,101,132,0.15);color:var(--accent2)"><i class="fas fa-briefcase"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Find Jobs</h3>
+            <p style="color:var(--text2);font-size:0.9rem">Browse verified jobs with your skill match score</p>
+        </a>
+        <a href="{% url 'courses_home' %}" class="feature-card">
+            <div class="feature-icon" style="background:rgba(255,165,0,0.15);color:orange"><i class="fas fa-graduation-cap"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Courses</h3>
+            <p style="color:var(--text2);font-size:0.9rem">Learn the exact skills employers are hiring for right now</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

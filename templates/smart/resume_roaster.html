@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Resume Roaster — SkillBridge{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;max-width:900px">
+    <h1 style="font-family:'Syne',sans-serif;font-size:2rem;margin-bottom:0.5rem"><i class="fas fa-fire" style="color:var(--accent2)"></i> Resume Roaster</h1>
+    <p style="color:var(--text2);margin-bottom:2rem">Paste your resume text. Get brutally honest feedback before employers see it.</p>
+    <div class="grid-2">
+        <div class="card">
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem">Paste Your Resume</h3>
+            <form method="post">
+                {% csrf_token %}
+                <textarea name="resume_text" placeholder="Paste your entire resume text here..." style="width:100%;min-height:350px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;resize:vertical"></textarea>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1rem;padding:0.75rem"><i class="fas fa-fire"></i> Roast My Resume</button>
+            </form>
+        </div>
+        <div>
+            {% if analysis %}
+            <div class="card" style="text-align:center;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--bg2),var(--bg3))">
+                <div style="font-family:'Syne',sans-serif;font-size:3rem;font-weight:700;color:{% if analysis.score >= 70 %}var(--accent3){% elif analysis.score >= 40 %}orange{% else %}var(--accent2){% endif %}">{{ analysis.score }}<span style="font-size:1.5rem">/100</span></div>
+                <div style="color:var(--text2);margin-top:0.25rem">Resume Score</div>
+                {% if analysis.score >= 80 %}<div style="margin-top:0.5rem;color:var(--accent3)">🔥 Strong resume!</div>
+                {% elif analysis.score >= 60 %}<div style="margin-top:0.5rem;color:orange">👍 Decent, needs polish</div>
+                {% elif analysis.score >= 40 %}<div style="margin-top:0.5rem;color:var(--accent)">⚠️ Needs work</div>
+                {% else %}<div style="margin-top:0.5rem;color:var(--accent2)">❌ Major issues found</div>{% endif %}
+            </div>
+            {% if analysis.issues %}
+            <div class="card" style="border-left:3px solid var(--accent2);margin-bottom:1rem">
+                <h4 style="font-family:'Syne',sans-serif;color:var(--accent2);margin-bottom:0.75rem"><i class="fas fa-times-circle"></i> Issues Found ({{ analysis.issues|length }})</h4>
+                {% for issue in analysis.issues %}
+                <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;font-size:0.9rem;color:var(--text2)"><i class="fas fa-exclamation-triangle" style="color:var(--accent2);margin-top:0.2rem;flex-shrink:0"></i> {{ issue }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if analysis.suggestions %}
+            <div class="card" style="border-left:3px solid var(--accent3)">
+                <h4 style="font-family:'Syne',sans-serif;color:var(--accent3);margin-bottom:0.75rem"><i class="fas fa-lightbulb"></i> Suggestions</h4>
+                {% for sug in analysis.suggestions %}
+                <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;font-size:0.9rem;color:var(--text2)"><i class="fas fa-arrow-right" style="color:var(--accent3);margin-top:0.2rem;flex-shrink:0"></i> {{ sug }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="card" style="text-align:center;padding:3rem;color:var(--text2)">
+                <i class="fas fa-file-alt" style="font-size:3rem;margin-bottom:1rem;opacity:0.3"></i>
+                <p>Paste your resume and click Roast to get your score</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

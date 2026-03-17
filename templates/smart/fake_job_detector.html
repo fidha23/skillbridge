@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Fake Job Detector — SkillBridge{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem">
+    <h1 style="font-family:'Syne',sans-serif;font-size:2rem;margin-bottom:0.5rem"><i class="fas fa-shield-alt" style="color:#ff4757"></i> Fake Job Detector</h1>
+    <p style="color:var(--text2);margin-bottom:2rem">Every job rated with a trust score. Stay safe from scams.</p>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+        {% for item in job_list %}
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+            <div style="width:64px;height:64px;border-radius:12px;background:{% if item.verification.trust_score >= 70 %}rgba(67,233,123,0.15){% elif item.verification.trust_score >= 40 %}rgba(255,165,0,0.15){% else %}rgba(255,71,87,0.15){% endif %};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:{% if item.verification.trust_score >= 70 %}var(--accent3){% elif item.verification.trust_score >= 40 %}orange{% else %}#ff4757{% endif %}">{{ item.verification.trust_score }}</div>
+            </div>
+            <div style="flex:1">
+                <div style="font-weight:600">{{ item.job.title }}</div>
+                <div style="color:var(--text2);font-size:0.9rem">{{ item.job.company }} · {{ item.job.location }}</div>
+                {% if item.verification.flags %}
+                <div style="margin-top:0.4rem">
+                    {% for flag in item.verification.flags|slice:":2" %}
+                    <span style="background:rgba(255,71,87,0.1);color:#ff4757;border-radius:20px;padding:0.15rem 0.6rem;font-size:0.75rem;margin-right:0.4rem">⚠ {{ flag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem">
+                <span style="font-size:0.85rem;color:{% if item.verification.trust_score >= 70 %}var(--accent3){% elif item.verification.trust_score >= 40 %}orange{% else %}#ff4757{% endif %}">
+                    {% if item.verification.trust_score >= 70 %}✅ Trusted{% elif item.verification.trust_score >= 40 %}⚠️ Caution{% else %}❌ Suspicious{% endif %}
+                </span>
+                <a href="{% url 'job_detail' item.job.pk %}" class="btn btn-outline" style="font-size:0.8rem">View</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'report_job' item.job.pk %}" class="btn btn-danger" style="font-size:0.8rem" onclick="return confirm('Report this job as suspicious?')"><i class="fas fa-flag"></i></a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="card" style="text-align:center;padding:3rem;color:var(--text2)">No jobs to verify yet.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

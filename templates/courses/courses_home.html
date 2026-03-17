@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Courses & Learning — CareerLaunch{% endblock %}
+{% block extra_css %}
+<style>
+.course-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.25s}
+.course-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.tab-btn{padding:0.5rem 1.25rem;border-radius:20px;border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:all 0.2s;background:transparent;font-family:'DM Sans',sans-serif;font-size:0.9rem}
+.tab-btn.active,.tab-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.section{display:none}.section.active{display:block}
+</style>
+{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem">
+    <div class="page-header" style="border:none">
+        <h1 style="font-family:'Syne',sans-serif;font-size:2rem"><i class="fas fa-graduation-cap" style="color:var(--accent)"></i> Learn & Grow</h1>
+        <p style="color:var(--text2);margin-top:0.5rem">Courses, mock tests and skill challenges to boost your career</p>
+    </div>
+    <div style="display:flex;gap:0.75rem;margin-bottom:2rem;flex-wrap:wrap">
+        <button class="tab-btn active" onclick="showTab('courses',this)"><i class="fas fa-book"></i> Courses</button>
+        <button class="tab-btn" onclick="showTab('tests',this)"><i class="fas fa-clipboard-check"></i> Mock Tests</button>
+        <button class="tab-btn" onclick="showTab('challenges',this)"><i class="fas fa-code"></i> Skill Challenges</button>
+    </div>
+
+    <div id="tab-courses" class="section active">
+        <div class="grid-3">
+            {% for course in courses %}
+            <div class="course-card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.75rem">
+                    <span class="badge {% if course.difficulty == 'beginner' %}badge-green{% elif course.difficulty == 'intermediate' %}badge-orange{% else %}badge-purple{% endif %}">{{ course.difficulty|title }}</span>
+                    {% if course.is_free %}<span class="badge badge-green">Free</span>{% else %}<span style="color:var(--accent);font-weight:600">₹{{ course.price }}</span>{% endif %}
+                </div>
+                <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem;font-size:1.05rem">{{ course.title }}</h3>
+                <p style="color:var(--text2);font-size:0.9rem;line-height:1.6;margin-bottom:1rem">{{ course.description|truncatechars:100 }}</p>
+                <div style="display:flex;justify-content:space-between;color:var(--text3);font-size:0.85rem;margin-bottom:1rem">
+                    <span><i class="fas fa-user"></i> {{ course.instructor }}</span>
+                    <span><i class="fas fa-clock"></i> {{ course.duration }}</span>
+                </div>
+                {% if user.is_authenticated %}
+                    {% if user in course.enrollments.all %}
+                    <button class="btn btn-outline" style="width:100%;justify-content:center" disabled><i class="fas fa-check"></i> Enrolled</button>
+                    {% else %}
+                    <a href="{% url 'enroll_course' course.pk %}" class="btn btn-primary" style="width:100%;justify-content:center">Enroll Now</a>
+                    {% endif %}
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-outline" style="width:100%;justify-content:center">Login to Enroll</a>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text2)">No courses available yet. Check back soon!</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="tab-tests" class="section">
+        <div class="grid-3">
+            {% for test in mock_tests %}
+            <div class="course-card">
+                <span class="badge {% if test.difficulty == 'beginner' %}badge-green{% elif test.difficulty == 'intermediate' %}badge-orange{% else %}badge-purple{% endif %}" style="margin-bottom:0.75rem">{{ test.difficulty|title }}</span>
+                <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">{{ test.title }}</h3>
+                <p style="color:var(--text2);font-size:0.9rem;margin-bottom:1rem">{{ test.description|truncatechars:80 }}</p>
+                <div style="display:flex;justify-content:space-between;color:var(--text3);font-size:0.85rem;margin-bottom:1.25rem">
+                    <span><i class="fas fa-question-circle"></i> {{ test.total_questions }} Questions</span>
+                    <span><i class="fas fa-clock"></i> {{ test.duration_minutes }} min</span>
+                </div>
+                {% if user.is_authenticated %}
+                <a href="{% url 'take_test' test.pk %}" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fas fa-play"></i> Start Test</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-outline" style="width:100%;justify-content:center">Login to Start</a>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text2)">No tests available yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="tab-challenges" class="section">
+        <div class="grid-3">
+            {% for ch in challenges %}
+            <div class="course-card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.75rem">
+                    <span class="badge badge-purple">{{ ch.language }}</span>
+                    <span class="badge {% if ch.difficulty == 'beginner' %}badge-green{% elif ch.difficulty == 'intermediate' %}badge-orange{% else %}badge-pink{% endif %}">{{ ch.difficulty|title }}</span>
+                </div>
+                <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">{{ ch.title }}</h3>
+                <p style="color:var(--text2);font-size:0.9rem;margin-bottom:1rem">{{ ch.description|truncatechars:100 }}</p>
+                <div style="background:var(--bg3);border-radius:10px;padding:1rem;font-size:0.85rem;margin-bottom:1rem">
+                    <div style="color:var(--text3);margin-bottom:0.4rem">Problem:</div>
+                    <div style="color:var(--text2);line-height:1.6">{{ ch.problem_statement|truncatechars:120 }}</div>
+                </div>
+                {% if ch.sample_input %}
+                <div style="font-size:0.8rem;color:var(--text3)">Sample Input: <code style="color:var(--accent3)">{{ ch.sample_input }}</code></div>
+                <div style="font-size:0.8rem;color:var(--text3)">Expected: <code style="color:var(--accent3)">{{ ch.sample_output }}</code></div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text2)">No challenges available yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function showTab(name, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+}
+</script>
+{% endblock %}

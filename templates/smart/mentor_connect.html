@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Interview War Room — SkillBridge{% endblock %}
+{% block content %}
+<div style="background:linear-gradient(135deg,var(--bg2),var(--bg3));border-bottom:1px solid var(--border);padding:3rem 0;text-align:center">
+    <div class="container">
+        <div style="font-size:3rem;margin-bottom:1rem">⚔️</div>
+        <h1 style="font-family:'Syne',sans-serif;font-size:2.2rem">Interview War Room</h1>
+        <p style="color:var(--text2);margin-top:0.5rem;max-width:500px;margin-left:auto;margin-right:auto">
+            Practice real interview questions. Walk in prepared. Walk out with an offer.
+        </p>
+    </div>
+</div>
+
+<div class="container" style="padding-top:2.5rem;max-width:800px">
+    <div class="card" style="margin-bottom:2rem">
+        <h3 style="font-family:'Syne',sans-serif;margin-bottom:1.25rem">Choose Your Battle</h3>
+        <form action="{% url 'interview_practice' %}" method="get">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Company (Optional)</label>
+                    <select name="company" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:0.65rem 1rem;color:var(--text)">
+                        <option value="">All Companies</option>
+                        {% for company in companies %}
+                        {% if company %}
+                        <option value="{{ company }}">{{ company }}</option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Topic</label>
+                    <select name="topic" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:0.65rem 1rem;color:var(--text)">
+                        <option value="">All Topics</option>
+                        {% for topic in topics %}
+                        {% if topic %}
+                        <option value="{{ topic }}">{{ topic }}</option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:0.5rem">
+                    <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer">
+                        <input type="radio" name="category" value="" checked style="accent-color:var(--accent)">
+                        All
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer">
+                        <input type="radio" name="category" value="technical" style="accent-color:var(--accent)">
+                        Technical
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer">
+                        <input type="radio" name="category" value="hr" style="accent-color:var(--accent)">
+                        HR
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer">
+                        <input type="radio" name="category" value="aptitude" style="accent-color:var(--accent)">
+                        Aptitude
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer">
+                        <input type="radio" name="category" value="coding" style="accent-color:var(--accent)">
+                        Coding
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding:0.75rem 2.5rem">
+                <i class="fas fa-play"></i> Start Practice Session
+            </button>
+        </form>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border)">
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:1rem">
+            <i class="fas fa-lightbulb" style="color:orange"></i> Pro Tips
+        </h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="font-size:0.9rem;color:var(--text2)">
+                <i class="fas fa-check" style="color:var(--accent3)"></i>
+                Use the STAR method for behavioral questions
+            </div>
+            <div style="font-size:0.9rem;color:var(--text2)">
+                <i class="fas fa-check" style="color:var(--accent3)"></i>
+                Always ask a question at the end
+            </div>
+            <div style="font-size:0.9rem;color:var(--text2)">
+                <i class="fas fa-check" style="color:var(--accent3)"></i>
+                Research the company before the interview
+            </div>
+            <div style="font-size:0.9rem;color:var(--text2)">
+                <i class="fas fa-check" style="color:var(--accent3)"></i>
+                Practice out loud, not just in your head
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

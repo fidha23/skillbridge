@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Apply — {{ job.title }}{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;max-width:700px">
+    <div class="card">
+        <h2 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Apply for {{ job.title }}</h2>
+        <p style="color:var(--text2);margin-bottom:2rem">{{ job.company }} · {{ job.location }}</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Cover Letter (Optional)</label>
+                <textarea name="cover_letter" placeholder="Tell the employer why you're a great fit for this role..." style="min-height:180px"></textarea>
+            </div>
+            <div style="display:flex;gap:1rem">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit Application</button>
+                <a href="{% url 'job_detail' job.pk %}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

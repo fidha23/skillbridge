@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;max-width:700px">
+    <h1 style="font-family:'Syne',sans-serif;margin-bottom:2rem">Edit Profile</h1>
+    <div class="card">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem;color:var(--accent)">Personal Info</h3>
+            <div class="grid-2">
+                <div class="form-group"><label>First Name</label>{{ u_form.first_name }}</div>
+                <div class="form-group"><label>Last Name</label>{{ u_form.last_name }}</div>
+            </div>
+            <div class="form-group"><label>Email</label>{{ u_form.email }}</div>
+            <h3 style="font-family:'Syne',sans-serif;margin:1.5rem 0 1rem;color:var(--accent)">Profile Details</h3>
+            <div class="form-group"><label>Bio</label>{{ p_form.bio }}</div>
+            <div class="grid-2">
+                <div class="form-group"><label>Phone</label>{{ p_form.phone }}</div>
+                <div class="form-group"><label>Location</label>{{ p_form.location }}</div>
+            </div>
+            <div class="form-group"><label>Profile Picture</label>{{ p_form.profile_picture }}</div>
+            <div class="grid-2">
+                <div class="form-group"><label>LinkedIn URL</label>{{ p_form.linkedin }}</div>
+                <div class="form-group"><label>GitHub URL</label>{{ p_form.github }}</div>
+            </div>
+            <div class="form-group"><label>Website</label>{{ p_form.website }}</div>
+            <div style="display:flex;gap:1rem;margin-top:0.5rem">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                <a href="{% url 'profile' %}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

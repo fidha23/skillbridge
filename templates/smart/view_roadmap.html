@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{{ roadmap.target_role }} Roadmap{% endblock %}
+{% block extra_css %}
+<style>
+.week-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;position:relative}
+.week-card::before{content:'';position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--accent);border-radius:3px}
+.task-item{display:flex;align-items:flex-start;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;color:var(--text2)}
+.task-item:last-child{border-bottom:none}
+</style>
+{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;max-width:900px">
+    <a href="{% url 'roadmap_generator' %}" style="color:var(--text2);font-size:0.9rem"><i class="fas fa-arrow-left"></i> Back</a>
+    <div class="card" style="margin:1.5rem 0;background:linear-gradient(135deg,var(--bg2),var(--bg3))">
+        <h1 style="font-family:'Syne',sans-serif;font-size:1.8rem">🗺️ Your 90-Day Plan</h1>
+        <p style="color:var(--accent);margin-top:0.4rem;font-size:1.1rem">Target: {{ roadmap.target_role }}{% if roadmap.target_company %} at {{ roadmap.target_company }}{% endif %}</p>
+        <p style="color:var(--text2);font-size:0.9rem;margin-top:0.4rem">Follow this week by week. Consistency beats intensity every time.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.25rem">
+        {% for week in roadmap.roadmap_data.weeks %}
+        <div class="week-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                <div>
+                    <span style="background:rgba(108,99,255,0.15);color:var(--accent);border-radius:20px;padding:0.2rem 0.75rem;font-size:0.8rem;font-weight:600">Week {{ week.week }}</span>
+                    <h3 style="font-family:'Syne',sans-serif;margin-top:0.5rem">{{ week.title }}</h3>
+                </div>
+                <div style="width:40px;height:40px;background:var(--bg3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem">
+                    {% if forloop.counter == 1 %}🎯{% elif forloop.counter == 2 %}📚{% elif forloop.counter == 3 %}💻{% elif forloop.counter == 4 %}🔨{% elif forloop.counter == 5 %}🚀{% else %}✅{% endif %}
+                </div>
+            </div>
+            {% for task in week.tasks %}
+            <div class="task-item">
+                <i class="fas fa-check-circle" style="color:var(--accent);margin-top:0.15rem;flex-shrink:0"></i>
+                {{ task }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:2rem;padding:2rem;background:var(--card);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="font-size:2rem;margin-bottom:0.5rem">💪</div>
+        <h3 style="font-family:'Syne',sans-serif">You've got this!</h3>
+        <p style="color:var(--text2);margin-top:0.4rem;font-size:0.9rem">Work this plan for 90 days. Track your progress. Apply with confidence.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;margin-top:1.5rem">
+            <a href="{% url 'job_list' %}" class="btn btn-primary">Browse Jobs</a>
+            <a href="{% url 'interview_warroom' %}" class="btn btn-outline">Practice Interviews</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

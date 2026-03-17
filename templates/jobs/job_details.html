@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }} — CareerLaunch{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;max-width:900px">
+    <a href="javascript:history.back()" style="color:var(--text2);font-size:0.9rem"><i class="fas fa-arrow-left"></i> Back</a>
+    <div class="card" style="margin-top:1.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+            <div>
+                <h1 style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700">{{ job.title }}</h1>
+                <p style="color:var(--text2);margin-top:0.4rem;font-size:1.05rem"><i class="fas fa-building"></i> {{ job.company }}</p>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center">
+                {% if job.job_type == 'experienced' %}<span class="badge badge-purple" style="font-size:0.85rem;padding:0.4rem 1rem">Experienced</span>
+                {% elif job.job_type == 'fresher' %}<span class="badge badge-green" style="font-size:0.85rem;padding:0.4rem 1rem">Fresher</span>
+                {% else %}<span class="badge badge-pink" style="font-size:0.85rem;padding:0.4rem 1rem">Internship</span>{% endif %}
+                {% if has_applied %}<span class="badge badge-green" style="font-size:0.85rem;padding:0.4rem 1rem"><i class="fas fa-check"></i> Applied</span>{% endif %}
+            </div>
+        </div>
+        <div style="display:flex;gap:2rem;margin:1.5rem 0;flex-wrap:wrap;padding:1.25rem;background:var(--bg3);border-radius:12px">
+            <div><div style="color:var(--text3);font-size:0.75rem;text-transform:uppercase;letter-spacing:1px">Location</div><div style="margin-top:0.3rem;font-weight:500"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> {{ job.location }}</div></div>
+            {% if job.salary_min %}<div><div style="color:var(--text3);font-size:0.75rem;text-transform:uppercase;letter-spacing:1px">Salary</div><div style="margin-top:0.3rem;font-weight:500"><i class="fas fa-rupee-sign" style="color:var(--accent3)"></i> {{ job.salary_min }}–{{ job.salary_max }}k/yr</div></div>{% endif %}
+            <div><div style="color:var(--text3);font-size:0.75rem;text-transform:uppercase;letter-spacing:1px">Experience</div><div style="margin-top:0.3rem;font-weight:500">{{ job.experience_years }}+ years</div></div>
+            {% if job.deadline %}<div><div style="color:var(--text3);font-size:0.75rem;text-transform:uppercase;letter-spacing:1px">Deadline</div><div style="margin-top:0.3rem;font-weight:500"><i class="fas fa-calendar" style="color:var(--accent2)"></i> {{ job.deadline }}</div></div>{% endif %}
+        </div>
+        <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.75rem">Required Skills</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem">
+            {% for skill in job.skills_list %}<span class="badge badge-purple">{{ skill }}</span>{% endfor %}
+        </div>
+        <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.75rem">Job Description</h3>
+        <div style="color:var(--text2);line-height:1.8;white-space:pre-line;margin-bottom:1.5rem">{{ job.description }}</div>
+        <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.75rem">Requirements</h3>
+        <div style="color:var(--text2);line-height:1.8;white-space:pre-line;margin-bottom:2rem">{{ job.requirements }}</div>
+        <div style="border-top:1px solid var(--border);padding-top:1.5rem">
+            {% if user.is_authenticated %}
+                {% if has_applied %}
+                    <button class="btn btn-outline" disabled><i class="fas fa-check"></i> Already Applied</button>
+                {% elif job.status == 'active' %}
+                    <a href="{% url 'apply_job' job.pk %}" class="btn btn-primary" style="font-size:1rem;padding:0.75rem 2rem"><i class="fas fa-paper-plane"></i> Apply Now</a>
+                {% else %}
+                    <button class="btn btn-outline" disabled>Applications Closed</button>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}?next={% url 'job_detail' job.pk %}" class="btn btn-primary" style="font-size:1rem;padding:0.75rem 2rem">Login to Apply</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

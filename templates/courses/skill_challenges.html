@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Skill Challenges — CareerLaunch{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem">
+    <div class="page-header" style="border:none">
+        <h1 style="font-family:'Syne',sans-serif"><i class="fas fa-code" style="color:var(--accent)"></i> Skill Challenges</h1>
+        <p style="color:var(--text2);margin-top:0.4rem">Test your coding and problem-solving abilities</p>
+    </div>
+    <div class="grid-2">
+        {% for ch in challenges %}
+        <div class="card" style="border-top:3px solid var(--accent)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:1rem">
+                <span class="badge badge-purple">{{ ch.language }}</span>
+                <span class="badge {% if ch.difficulty == 'beginner' %}badge-green{% elif ch.difficulty == 'intermediate' %}badge-orange{% else %}badge-pink{% endif %}">{{ ch.difficulty|title }}</span>
+            </div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">{{ ch.title }}</h3>
+            <p style="color:var(--text2);font-size:0.9rem;margin-bottom:1rem;line-height:1.6">{{ ch.description }}</p>
+            <div style="background:var(--bg3);border-radius:10px;padding:1rem;margin-bottom:1rem">
+                <div style="font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem">Problem Statement</div>
+                <p style="color:var(--text);font-size:0.9rem;line-height:1.7">{{ ch.problem_statement }}</p>
+            </div>
+            {% if ch.sample_input %}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem">
+                <div style="background:var(--bg3);border-radius:8px;padding:0.75rem">
+                    <div style="font-size:0.75rem;color:var(--text3);margin-bottom:0.25rem">Sample Input</div>
+                    <code style="color:var(--accent3);font-size:0.9rem">{{ ch.sample_input }}</code>
+                </div>
+                <div style="background:var(--bg3);border-radius:8px;padding:0.75rem">
+                    <div style="font-size:0.75rem;color:var(--text3);margin-bottom:0.25rem">Expected Output</div>
+                    <code style="color:var(--accent3);font-size:0.9rem">{{ ch.sample_output }}</code>
+                </div>
+            </div>
+            {% endif %}
+            {% if ch.hints %}
+            <details style="margin-top:0.5rem">
+                <summary style="color:var(--accent);cursor:pointer;font-size:0.9rem"><i class="fas fa-lightbulb"></i> Show Hint</summary>
+                <p style="color:var(--text2);font-size:0.9rem;margin-top:0.75rem;line-height:1.6">{{ ch.hints }}</p>
+            </details>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text2)">No challenges yet. Check back soon!</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

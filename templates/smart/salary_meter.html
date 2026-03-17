@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Salary Truth Meter — SkillBridge{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;max-width:800px">
+    <h1 style="font-family:'Syne',sans-serif;font-size:2rem;margin-bottom:0.5rem"><i class="fas fa-chart-line" style="color:orange"></i> Salary Truth Meter</h1>
+    <p style="color:var(--text2);margin-bottom:2rem">Know the real salary range for your role in Kerala. No fake numbers.</p>
+    <div class="card" style="margin-bottom:2rem">
+        <form method="get">
+            <div style="display:flex;gap:1rem">
+                <input type="text" name="role" value="{{ role }}" placeholder="Enter your role e.g. Software Engineer, Data Analyst..." style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:0.65rem 1rem;color:var(--text);font-size:0.95rem">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Check Salary</button>
+            </div>
+            {% if all_roles %}
+            <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.5rem">
+                {% for r in all_roles %}<a href="?role={{ r }}" style="background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:0.25rem 0.75rem;font-size:0.8rem;color:var(--text2)">{{ r }}</a>{% endfor %}
+            </div>
+            {% endif %}
+        </form>
+    </div>
+    {% if salary_data %}
+    <div class="card" style="margin-bottom:1.5rem;background:linear-gradient(135deg,var(--bg2),var(--bg3))">
+        <h2 style="font-family:'Syne',sans-serif;margin-bottom:1.5rem">{{ salary_data.role }} in {{ salary_data.location }}</h2>
+        <div class="grid-3">
+            <div style="text-align:center;padding:1.25rem;background:rgba(255,101,132,0.1);border-radius:12px">
+                <div style="font-size:0.8rem;color:var(--text3);margin-bottom:0.4rem">MINIMUM</div>
+                <div style="font-family:'Syne',sans-serif;font-size:1.8rem;color:var(--accent2)">₹{{ salary_data.min_salary }}k</div>
+                <div style="font-size:0.75rem;color:var(--text3)">per year</div>
+            </div>
+            <div style="text-align:center;padding:1.25rem;background:rgba(108,99,255,0.1);border-radius:12px">
+                <div style="font-size:0.8rem;color:var(--text3);margin-bottom:0.4rem">AVERAGE</div>
+                <div style="font-family:'Syne',sans-serif;font-size:2rem;color:var(--accent)">₹{{ salary_data.avg_salary }}k</div>
+                <div style="font-size:0.75rem;color:var(--text3)">per year</div>
+            </div>
+            <div style="text-align:center;padding:1.25rem;background:rgba(67,233,123,0.1);border-radius:12px">
+                <div style="font-size:0.8rem;color:var(--text3);margin-bottom:0.4rem">MAXIMUM</div>
+                <div style="font-family:'Syne',sans-serif;font-size:1.8rem;color:var(--accent3)">₹{{ salary_data.max_salary }}k</div>
+                <div style="font-size:0.75rem;color:var(--text3)">per year</div>
+            </div>
+        </div>
+        {% if salary_data.skills_for_higher %}
+        <div style="margin-top:1.5rem;padding:1.25rem;background:rgba(255,165,0,0.1);border-radius:12px;border:1px solid rgba(255,165,0,0.2)">
+            <div style="color:orange;font-weight:600;margin-bottom:0.5rem"><i class="fas fa-rocket"></i> Skills to earn more:</div>
+            <p style="color:var(--text2);font-size:0.9rem">{{ salary_data.skills_for_higher }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% elif role %}
+    <div class="card" style="text-align:center;padding:3rem;color:var(--text2)">
+        <i class="fas fa-search" style="font-size:2.5rem;opacity:0.3;margin-bottom:1rem"></i>
+        <p>No salary data found for "{{ role }}" yet.</p>
+        <p style="font-size:0.85rem;margin-top:0.5rem">Ask your admin to add salary data in the admin panel.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

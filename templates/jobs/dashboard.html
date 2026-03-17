@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — CareerLaunch{% endblock %}
+{% block extra_css %}
+<style>
+.dash-header{background:linear-gradient(135deg,var(--bg2),var(--bg3));border-bottom:1px solid var(--border);padding:2.5rem 0}
+.dash-header h1{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700}
+.quick-links{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.25rem}
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2rem 0}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem}
+.stat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.stat-val{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700}
+.stat-lbl{color:var(--text2);font-size:0.8rem}
+.app-row{display:flex;align-items:center;gap:1rem;padding:1rem;border-radius:12px;border:1px solid var(--border);margin-bottom:0.75rem;transition:border-color 0.2s}
+.app-row:hover{border-color:var(--accent)}
+.app-info{flex:1}
+.app-title{font-weight:500;margin-bottom:0.2rem}
+.app-meta{color:var(--text2);font-size:0.85rem}
+</style>
+{% endblock %}
+{% block content %}
+<div class="dash-header">
+    <div class="container">
+        <h1>Welcome back, {{ user.first_name|default:user.username }}! 👋</h1>
+        <p style="color:var(--text2);margin-top:0.4rem">Here's what's happening with your career journey.</p>
+        <div class="quick-links">
+            <a href="{% url 'job_list' %}" class="btn btn-primary"><i class="fas fa-search"></i> Find Jobs</a>
+            <a href="{% url 'profile' %}" class="btn btn-outline"><i class="fas fa-user"></i> My Profile</a>
+            <a href="{% url 'courses_home' %}" class="btn btn-outline"><i class="fas fa-graduation-cap"></i> Courses</a>
+            <a href="{% url 'skill_challenges' %}" class="btn btn-outline"><i class="fas fa-code"></i> Skill Tests</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="stat-cards">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(108,99,255,0.15);color:var(--accent)"><i class="fas fa-paper-plane"></i></div>
+            <div><div class="stat-val">{{ my_applications.count }}</div><div class="stat-lbl">Applications</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(67,233,123,0.15);color:var(--accent3)"><i class="fas fa-check-circle"></i></div>
+            <div><div class="stat-val">{{ my_applications|length }}</div><div class="stat-lbl">Active</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(255,101,132,0.15);color:var(--accent2)"><i class="fas fa-book-open"></i></div>
+            <div><div class="stat-val">{{ user.enrolled_courses.count }}</div><div class="stat-lbl">Enrolled Courses</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(255,165,0,0.15);color:orange"><i class="fas fa-trophy"></i></div>
+            <div><div class="stat-val">{{ user.achievements.count }}</div><div class="stat-lbl">Achievements</div></div>
+        </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:1.5rem">
+        <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem">My Applications</h2>
+                <a href="{% url 'job_list' %}" class="btn btn-outline" style="font-size:0.8rem">Browse More</a>
+            </div>
+            {% for app in my_applications %}
+            <div class="app-row">
+                <div class="app-info">
+                    <div class="app-title">{{ app.job.title }}</div>
+                    <div class="app-meta">{{ app.job.company }} · {{ app.applied_at|date:"M d, Y" }}</div>
+                </div>
+                {% if app.status == 'applied' %}<span class="badge badge-purple">Applied</span>
+                {% elif app.status == 'shortlisted' %}<span class="badge badge-green">Shortlisted</span>
+                {% elif app.status == 'rejected' %}<span class="badge badge-pink">Rejected</span>
+                {% elif app.status == 'hired' %}<span class="badge badge-green">Hired 🎉</span>
+                {% else %}<span class="badge badge-orange">{{ app.status|title }}</span>{% endif %}
+            </div>
+            {% empty %}
+            <div class="card" style="text-align:center;padding:2.5rem;color:var(--text2)">
+                <i class="fas fa-briefcase" style="font-size:2rem;margin-bottom:1rem;opacity:0.4"></i>
+                <p>No applications yet.</p>
+                <a href="{% url 'job_list' %}" class="btn btn-primary" style="margin-top:1rem">Start Applying</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem">Latest Jobs</h2>
+            </div>
+            {% for job in recent_jobs %}
+            <a href="{% url 'job_detail' job.pk %}" class="app-row" style="display:flex">
+                <div class="app-info">
+                    <div class="app-title">{{ job.title }}</div>
+                    <div class="app-meta">{{ job.company }} · {{ job.location }}</div>
+                </div>
+                {% if job.job_type == 'experienced' %}<span class="badge badge-purple">Exp</span>
+                {% elif job.job_type == 'fresher' %}<span class="badge badge-green">Fresh</span>
+                {% else %}<span class="badge badge-pink">Intern</span>{% endif %}
+            </a>
+            {% endfor %}
+
+            <div style="margin-top:2rem">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                    <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem">Mock Tests</h2>
+                    <a href="{% url 'courses_home' %}" class="btn btn-outline" style="font-size:0.8rem">View All</a>
+                </div>
+                {% for test in mock_tests %}
+                <a href="{% url 'take_test' test.pk %}" class="app-row" style="display:flex">
+                    <div class="app-info">
+                        <div class="app-title">{{ test.title }}</div>
+                        <div class="app-meta">{{ test.topic }} · {{ test.duration_minutes }} min · {{ test.total_questions }} Qs</div>
+                    </div>
+                    <span class="badge badge-purple">{{ test.difficulty|title }}</span>
+                </a>
+                {% empty %}
+                <p style="color:var(--text2);font-size:0.9rem">No tests available yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

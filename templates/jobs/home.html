@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}SkillBridge — Kerala's Career Readiness Platform{% endblock %}
+{% block extra_css %}
+<style>
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:4rem 1.5rem}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(108,99,255,0.18),transparent)}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 80% 80%,rgba(255,101,132,0.1),transparent)}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,5rem);font-weight:800;line-height:1.05;margin-bottom:1.5rem}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.15rem;color:var(--text2);max-width:560px;margin:0 auto 2.5rem;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.feature-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;padding:4rem 0}
+.feature-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;transition:all 0.3s}
+.feature-item:hover{border-color:var(--accent);transform:translateY(-4px)}
+.feature-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.stats-row{display:flex;gap:3rem;justify-content:center;margin-top:2.5rem;flex-wrap:wrap;padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:700;color:var(--accent)}
+.stat-label{color:var(--text2);font-size:0.9rem;margin-top:0.2rem}
+.cta-section{text-align:center;padding:5rem 0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(108,99,255,0.1),transparent)}
+</style>
+{% endblock %}
+{% block content %}
+<section class="hero">
+    <div style="position:relative;z-index:1">
+        <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.3);border-radius:20px;padding:0.4rem 1rem;font-size:0.85rem;color:var(--accent);margin-bottom:1.5rem">
+            <i class="fas fa-map-marker-alt"></i> Built for Kerala College Students
+        </div>
+        <h1>Every Other Platform<br>Shows You <span>Jobs.</span><br>We Make You <span>Ready.</span></h1>
+        <p>SkillBridge tells you exactly what skill is standing between you and your dream job — and shows you how to get it. Built for Kerala students ignored by LinkedIn and Naukri.</p>
+        <div class="hero-btns">
+            <a href="{% url 'register' %}" class="btn btn-primary" style="font-size:1.05rem;padding:0.85rem 2.5rem"><i class="fas fa-rocket"></i> Get Started Free</a>
+            <a href="{% url 'login' %}" class="btn btn-outline" style="font-size:1.05rem;padding:0.85rem 2.5rem">Sign In</a>
+        </div>
+        <div class="stats-row">
+            <div class="stat"><div class="stat-num">3</div><div class="stat-label">Job Categories</div></div>
+            <div class="stat"><div class="stat-num">9</div><div class="stat-label">Smart Tools</div></div>
+            <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free to Use</div></div>
+            <div class="stat"><div class="stat-num">Kerala</div><div class="stat-label">Focused</div></div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div style="text-align:center;margin-bottom:2.5rem">
+        <h2 style="font-family:'Syne',sans-serif;font-size:2rem">What Makes Us Different</h2>
+        <p style="color:var(--text2);margin-top:0.5rem">Tools that don't exist anywhere else</p>
+    </div>
+    <div class="feature-row">
+        <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(255,101,132,0.15);color:var(--accent2)"><i class="fas fa-fire"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Resume Roaster</h3>
+            <p style="color:var(--text2);font-size:0.9rem;line-height:1.7">Brutally honest feedback on your resume. Know why you're getting rejected before you apply.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(108,99,255,0.15);color:var(--accent)"><i class="fas fa-chart-bar"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Skill Gap Analyzer</h3>
+            <p style="color:var(--text2);font-size:0.9rem;line-height:1.7">See your exact match % for any job and which skills to learn to go from 60% to 100%.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(67,233,123,0.15);color:var(--accent3)"><i class="fas fa-map"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">90-Day Roadmap</h3>
+            <p style="color:var(--text2);font-size:0.9rem;line-height:1.7">A personalized week-by-week plan to land your target role. No guessing, just doing.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(255,165,0,0.15);color:orange"><i class="fas fa-crosshairs"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Interview War Room</h3>
+            <p style="color:var(--text2);font-size:0.9rem;line-height:1.7">Practice real questions from actual company interviews. Walk in prepared, walk out hired.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(255,71,87,0.15);color:#ff4757"><i class="fas fa-shield-alt"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Fake Job Detector</h3>
+            <p style="color:var(--text2);font-size:0.9rem;line-height:1.7">Every job rated with a trust score. Never waste time or money on a scam posting again.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(108,99,255,0.15);color:var(--accent)"><i class="fas fa-user-friends"></i></div>
+            <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Mentor Connect</h3>
+            <p style="color:var(--text2);font-size:0.9rem;line-height:1.7">Get advice from seniors at your own college who already landed the job you want.</p>
+        </div>
+    </div>
+</div>
+
+<section class="cta-section">
+    <div class="container">
+        <h2 style="font-family:'Syne',sans-serif;font-size:2.2rem;margin-bottom:1rem">Ready to Bridge Your Skill Gap?</h2>
+        <p style="color:var(--text2);margin-bottom:2rem;font-size:1.05rem">Join Kerala students who stopped guessing and started growing.</p>
+        <a href="{% url 'register' %}" class="btn btn-primary" style="font-size:1.05rem;padding:0.85rem 3rem"><i class="fas fa-rocket"></i> Create Free Account</a>
+    </div>
+</section>
+{% endblock %}
